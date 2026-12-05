@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ตารางเรียน สถานที่ ประกาศ (แต่ละเอกสารเก็บ JSON เป็นข้อความ)
+    match /app/{docId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['j', 't'])
+                            && request.resource.data.j is string
+                            && request.resource.data.j.size() < 900000;
+    }
+
+    // รูปภาพ (เก็บแยกเอกสาร เพื่อไม่ให้เอกสารตารางใหญ่เกินกำหนด)
+    match /img/{imgId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['d'])
+                            && request.resource.data.d is string
+                            && request.resource.data.d.size() < 900000;
+    }
+  }
+}

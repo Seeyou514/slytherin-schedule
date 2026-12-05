@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <title>ตารางเรียน · Slytherin</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@700&display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <header><img class="logo" src="assets/logo.png" alt="Slytherin">
+        <nav><a data-p="home">หน้าหลัก</a><a data-p="schedule">ตารางเรียน</a></nav>
+        <input class="search" id="q" placeholder="ค้นหา">
+    </header>
+    <div class="edbar"><span>✎ โหมดแก้ไข · แตะ ✎ ที่การ์ดเพื่อแก้ · กด ＋ เพื่อเพิ่ม<br><small
+                id="synmsg">กำลังเชื่อมข้อมูลกลาง…</small></span>
+        <div class="eb2"><button class="ghost" id="synexp">⬇ ส่งออกข้อมูล</button><button class="ghost" id="synimp">⬆
+                นำเข้าข้อมูล</button><input type="file" id="synfile" accept=".json,application/json"
+                style="display:none"><button class="ghost" id="synpush" style="display:none">⬆
+                ตั้งข้อมูลในเครื่องนี้เป็นข้อมูลกลาง</button><button id="edone">เสร็จสิ้น</button></div>
+    </div>
+    <main id="m"></main>
+    <div class="fabs"><button class="fab fab-add" id="fadd" aria-label="เพิ่มรายการ">＋</button><button class="fab"
+            id="fed" aria-label="สลับโหมดแก้ไข">✎</button></div>
+    <div id="toast" role="status"></div>
+
+    <div class="ov" id="ed">
+        <div class="modal">
+            <h1 id="et">เพิ่มรายการ</h1>
+            <label>ชั้นปี (เลือกได้มากกว่า 1)</label>
+            <div class="yrs" id="f_years"></div>
+            <label>ประเภทคลาส</label><select id="f_type">
+                <option>คลาสหลัก</option>
+                <option>คลาสรอง</option>
+            </select>
+            <label>วัน</label><select id="f_day"></select>
+            <label>วิชา <span style="color:var(--mut)">· กด ✕ ที่ตัวเลือกเพื่อลบ</span></label><select
+                id="f_subject"></select><button type="button" class="ghost del seldel" id="f_subject_del"
+                style="display:none">ลบ</button><input id="f_subject_new" placeholder="พิมพ์ชื่อวิชาใหม่"
+                style="display:none">
+            <label id="l_major" style="display:none">เอก</label><select id="f_major" style="display:none">
+                <option value="">— ไม่ระบุ —</option>
+                <option>ดวงดาว</option>
+                <option>สภาพอากาศ</option>
+                <option>จักรวาลวิทยา</option>
+            </select>
+            <label>หัวข้อ</label><input id="f_topic">
+            <label>สอนโดย <span style="color:var(--mut)">· กด ✕ ที่ตัวเลือกเพื่อลบ</span></label><select
+                id="f_teacher"></select><button type="button" class="ghost del seldel" id="f_teacher_del"
+                style="display:none">ลบ</button><input id="f_teacher_new" placeholder="พิมพ์ชื่อผู้สอนใหม่"
+                style="display:none">
+            <label>เวลา</label><input id="f_time" placeholder="เช่น 09:00 - 10:30">
+            <label>ใส่ในสัปดาห์</label><select id="f_rep"></select>
+            <label>สถานที่</label><input id="f_loc" readonly placeholder="แตะเพื่อเลือกสถานที่">
+            <div class="pv" id="pv"></div>
+            <label>หมายเหตุ</label><textarea id="f_note" rows="2"></textarea>
+            <div class="row"><button class="del ghost" id="b_del">ลบ</button><button class="ghost"
+                    id="b_cancel">ยกเลิก</button><button id="b_save">บันทึก</button></div>
+        </div>
+    </div>
+    <div class="ov" id="pl">
+        <div class="modal">
+            <div class="ph">
+                <h1 style="margin:0">สถานที่</h1>
+                <div style="display:flex;gap:8px"><button class="ghost sm" id="pl_mode">ลบสถานที่</button><button
+                        class="ghost sm" id="pl_add">＋ เพิ่มสถานที่</button></div>
+            </div>
+            <div class="pgrid" id="pgrid"></div>
+            <div class="row"><button class="ghost" id="pl_none">ไม่ระบุ</button><button class="ghost"
+                    id="pl_close">ปิด</button></div>
+            <div class="row" id="pl_drow" style="display:none"><button class="ghost"
+                    id="pl_all">เลือกทั้งหมด</button><button class="ghost" id="pl_dc">ยกเลิก</button><button class="del"
+                    id="pl_dd">ลบที่เลือก (0)</button></div>
+            <div class="row" id="pl_crow" style="display:none"><span id="pl_ct"></span><button class="ghost"
+                    id="pl_cn">ยกเลิก</button><button id="pl_cy">ยืนยันเลือก</button></div>
+        </div>
+    </div>
+    <div class="ov" id="pa">
+        <div class="modal">
+            <h1 id="pa_t">เพิ่มสถานที่</h1>
+            <div class="pv" id="pa_pv"></div><button type="button" class="ghost sm" id="pa_chg"
+                style="margin-top:8px">🖼 เปลี่ยนรูป</button><label>ชื่อสถานที่</label><input id="pa_name"
+                placeholder="เช่น ห้องใต้ดิน 3"><label>เส้นทางไปที่นี่ <span style="color:var(--mut)">· พิมพ์เป็นขั้นตอน
+                    บรรทัดละ 1 ข้อ</span></label><textarea id="pa_route" rows="5"
+                placeholder="เช่น&#10;เดินเข้าประตูหลัก&#10;ลงบันไดทางซ้ายสุด&#10;ห้องอยู่ขวามือ"></textarea><label>รูปเส้นทาง
+                <span style="color:var(--mut)">· แนบได้หลายรูป</span></label>
+            <div class="rv" id="pa_rv"></div><button type="button" class="ghost sm" id="pa_radd"
+                style="margin-top:8px">＋ แนบรูปเส้นทาง</button><input type="file" id="pa_rfile" accept="image/*"
+                multiple style="display:none">
+            <div class="row"><button class="ghost" id="pa_cancel">ยกเลิก</button><button id="pa_save">บันทึก</button>
+            </div>
+        </div>
+    </div>
+    <div class="ov" id="nm">
+        <div class="modal">
+            <h1 id="nm_t">เพิ่มปักหมุด</h1><label>ข้อความประกาศ</label><textarea id="nm_x" rows="5"
+                placeholder="พิมพ์ข้อความประกาศ…"></textarea>
+            <div class="row"><button class="del ghost" id="nm_del">ลบ</button><button class="ghost"
+                    id="nm_cancel">ยกเลิก</button><button id="nm_save">บันทึก</button></div>
+        </div>
+    </div>
+    <div class="ov" id="rt">
+        <div class="modal">
+            <h1 id="rt_t" style="font-size:20px"></h1>
+            <div id="rt_b"></div>
+            <div class="row"><button class="ghost ed-only" id="rt_ed">✎ แก้ไขเส้นทาง</button><button
+                    id="rt_x">ปิด</button></div>
+        </div>
+    </div>
+    <input type="file" id="pa_file" accept="image/*" style="display:none">
+    <div class="ov" id="lb"><img id="lbi" alt=""><button class="lbn lbp off" id="lbp"
+            aria-label="รูปก่อนหน้า">‹</button><button class="lbn lbnx off" id="lbnx"
+            aria-label="รูปถัดไป">›</button><span class="lbcnt" id="lbcnt"></span>
+        <div class="lbc"><button class="ghost" id="zo">−</button><button class="ghost" id="zr">รีเซ็ต</button><button
+                class="ghost" id="zi">+</button><button id="zc">ปิด</button></div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/sync.js"></script>
+</body>
+
+</html>
