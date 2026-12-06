@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <title>ตารางเรียน · Slytherin</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@700&display=swap">
+    <script>try { var t = localStorage.getItem('slyth-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch (e) { }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -15,7 +16,8 @@
 <body>
     <header><img class="logo" src="assets/logo.png" alt="Slytherin">
         <nav><a data-p="home">หน้าหลัก</a><a data-p="schedule">ตารางเรียน</a></nav>
-        <input class="search" id="q" placeholder="ค้นหา">
+        <div class="hr"><input class="search" id="q" placeholder="ค้นหา" aria-label="ค้นหา"><button class="thm" id="thm"
+                type="button"></button></div>
     </header>
     <div class="edbar"><span>✎ โหมดแก้ไข · แตะ ✎ ที่การ์ดเพื่อแก้ · กด ＋ เพื่อเพิ่ม<br><small
                 id="synmsg">กำลังเชื่อมข้อมูลกลาง…</small></span>
@@ -59,6 +61,7 @@
             <label>สถานที่</label><input id="f_loc" readonly placeholder="แตะเพื่อเลือกสถานที่">
             <div class="pv" id="pv"></div>
             <label>หมายเหตุ</label><textarea id="f_note" rows="2"></textarea>
+            <label class="cxrow" id="cxrow"><span>ยกเลิกคลาสนี้</span><input type="checkbox" class="tgl" id="f_cancel" role="switch"></label>
             <div class="row"><button class="del ghost" id="b_del">ลบ</button><button class="ghost"
                     id="b_cancel">ยกเลิก</button><button id="b_save">บันทึก</button></div>
         </div>
