@@ -7,6 +7,23 @@
     --silver: #b8c2bc;
     --txt: #e4eae6;
     --mut: #7d8a82;
+    --s0: #0a0d0b;
+    --s1: #0c110e;
+    --s2: #0f1a13;
+    --s3: #13201a;
+    --s4: #17361f;
+    --s5: #1f4a2a;
+    --s6: #16301f;
+    --s7: #0e1810;
+    --s8: #10281a;
+    --edt: #cfe9d8;
+    --ttl: #bfc5c2;
+    --star: #f5c542;
+    --star2: #ffe08a;
+    --nbg: #1a180d;
+    --nbd: #5a5230;
+    --ntx: #e6dba8;
+    --hl: #7fe0a0;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px)
@@ -35,7 +52,7 @@ header {
     gap: 12px;
     padding: 10px 24px;
     border-bottom: 1px solid var(--line);
-    background: #0c110e;
+    background: var(--s1);
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 5
@@ -68,16 +85,19 @@ nav a:hover:not(.on) {
     border-color: var(--line)
 }
 
-.search {
+.hr {
     justify-self: end;
     width: 100%;
-    max-width: 240px
+    max-width: 310px;
+    display: flex;
+    align-items: center;
+    gap: 8px
 }
 
 input,
 select,
 textarea {
-    background: #0c110e;
+    background: var(--s1);
     border: 1px solid var(--line);
     color: var(--txt);
     padding: 8px 10px;
@@ -128,13 +148,13 @@ td {
 }
 
 th {
-    background: #0f1a13;
+    background: var(--s2);
     color: var(--silver);
     font-weight: 500
 }
 
 td.yr {
-    background: #0f1a13;
+    background: var(--s2);
     color: var(--g2);
     font-weight: 600;
     white-space: nowrap
@@ -230,7 +250,7 @@ button.del {
 
 .dn {
     padding: 12px;
-    background: #0f1a13;
+    background: var(--s2);
     color: var(--g2);
     font-weight: 600;
     display: flex;
@@ -262,7 +282,7 @@ button.del {
     border-left: 3px solid var(--g2);
     border-radius: 6px;
     padding: 10px 12px;
-    background: #0c110e;
+    background: var(--s1);
     cursor: pointer;
     display: grid;
     grid-template-columns: 100px 1fr;
@@ -279,7 +299,7 @@ button.del {
 }
 
 .card.past {
-    background: #0a0d0b;
+    background: var(--s0);
     border-left-color: #444;
     filter: grayscale(1);
     opacity: .5
@@ -307,7 +327,7 @@ button.del {
 
 .ov7 .chip {
     border-left: 3px solid;
-    background: #0c110e;
+    background: var(--s1);
     border-radius: 4px;
     padding: 5px 8px;
     margin: 0 0 6px
@@ -336,7 +356,7 @@ button.del {
 }
 
 .ov7 td.today {
-    background: #0e1810
+    background: var(--s7)
 }
 
 .ov7 .chip {
@@ -344,7 +364,7 @@ button.del {
 }
 
 .ov7 .chip:hover {
-    background: #13201a
+    background: var(--s3)
 }
 
 .addc {
@@ -360,7 +380,7 @@ button.del {
 .addc:hover {
     opacity: 1;
     border-color: var(--g2);
-    background: #13201a
+    background: var(--s3)
 }
 
 .wbar {
@@ -374,6 +394,11 @@ button.del {
 .wbar button {
     padding: 6px 14px;
     font-size: 16px
+}
+.wbar>button.ghost,
+.wbar>button.ghost:hover {
+    border: 0;
+    background: transparent
 }
 
 .wbar select {
@@ -641,8 +666,15 @@ body {
 }
 
 .tab {
-    position: relative;
-    padding-right: 26px
+    position: relative
+}
+
+.ytabs .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 16px 5px 8px;
+    border-radius: 999px
 }
 
 .tab.sl {
@@ -702,9 +734,36 @@ body {
 }
 
 .chev {
-    font-size: 16px;
-    color: var(--g2);
-    margin-left: 2px
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: 10px;
+    vertical-align: middle;
+    background: var(--s2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--txt)
+}
+
+.chev svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s
+}
+
+.chev.up svg {
+    transform: rotate(180deg)
+}
+
+.wpick [data-wm]:hover .chev {
+    border-color: var(--g2)
 }
 
 .wmenu {
@@ -716,8 +775,8 @@ body {
     min-width: 180px;
     max-height: 300px;
     overflow-y: auto;
-    background: #0f1a13;
-    border: 1px solid #2a3d30;
+    background: var(--s2);
+    border: 1px solid var(--line);
     border-radius: 10px;
     padding: 6px;
     box-shadow: 0 8px 24px #000a
@@ -728,7 +787,7 @@ body {
     width: 100%;
     text-align: left;
     background: transparent;
-    color: #d6dfd9;
+    color: var(--txt);
     border: 0;
     padding: 8px 12px;
     border-radius: 6px;
@@ -737,32 +796,17 @@ body {
 }
 
 .wbar .wmenu button:hover {
-    background: #17361f;
-    color: #fff
+    background: var(--s4);
+    color: var(--txt)
 }
 
 .wbar .wmenu button.on {
-    background: #1f4a2a;
-    color: #fff
+    background: var(--s5);
+    color: var(--txt)
 }
 
-.tstar {
-    position: absolute;
-    top: 1px;
-    right: 3px;
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
-    text-align: center;
-    font-size: 12px;
-    color: #f5c542;
-    cursor: pointer;
-    border-radius: 4px
-}
-
-.tstar:hover,
 .tab.on .tstar {
-    color: #ffe08a
+    color: var(--star2)
 }
 
 .star {
@@ -777,17 +821,17 @@ body {
     text-align: center;
     border-radius: 4px;
     background: transparent;
-    color: #f5c542;
+    color: var(--star);
     font-size: 14px
 }
 
 .star:hover {
     background: transparent;
-    color: #ffe08a
+    color: var(--star2)
 }
 
 .ov7 td.yr.my {
-    background: #17361f;
+    background: var(--s4);
     box-shadow: inset 3px 0 var(--g2)
 }
 
@@ -899,10 +943,10 @@ body {
 .nt {
     margin: 0 0 14px;
     padding: 12px 16px;
-    border: 1px solid #5a5230;
-    background: #1a180d;
+    border: 1px solid var(--nbd);
+    background: var(--nbg);
     border-radius: 6px;
-    color: #e6dba8
+    color: var(--ntx)
 }
 
 .nt .tx {
@@ -966,7 +1010,7 @@ body {
 }
 
 .cd-b {
-    background: #0c110e;
+    background: var(--s1);
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 8px 10px;
@@ -1009,7 +1053,7 @@ body {
 }
 
 .cd-sv:hover {
-    background: #17221b;
+    background: var(--s3);
     color: var(--g2)
 }
 
@@ -1060,7 +1104,7 @@ body {
 
 .cd-i mark {
     background: transparent;
-    color: #7fe0a0;
+    color: var(--hl);
     font-weight: 700
 }
 
@@ -1112,7 +1156,7 @@ body {
 }
 
 .cd-i:hover {
-    background: #13201a
+    background: var(--s3)
 }
 
 .cd-i.on {
@@ -1151,9 +1195,9 @@ body:not(.editing) .chip {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 24px;
-    background: #10281a;
+    background: var(--s8);
     border-bottom: 1px solid var(--g2);
-    color: #cfe9d8
+    color: var(--edt)
 }
 
 body.editing .edbar {
@@ -1193,7 +1237,7 @@ body.editing .edbar {
 }
 
 .fab:hover {
-    background: #16241b
+    background: var(--s3)
 }
 
 body.editing #fed {
@@ -1222,9 +1266,9 @@ body.editing .fab-add {
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    background: #16301f;
+    background: var(--s6);
     border: 1px solid var(--g2);
-    color: #cfe9d8
+    color: var(--edt)
 }
 
 .rb {
@@ -1247,8 +1291,8 @@ body.editing .fab-add {
     left: 50%;
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
-    background: #16301f;
-    border: 1px solid var(--g2);
+    background: var(--s6);
+    border: 1px solid #2f9e55;
     color: #e4eae6;
     padding: 10px 18px;
     border-radius: 999px;
@@ -1303,21 +1347,22 @@ body.editing .fab-add {
 .rtb {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    margin-left: 10px;
-    padding: 2px 12px;
-    font-size: 14px;
+    gap: 6px;
+    margin-left: 12px;
+    padding: 2px 4px;
+    font-size: 16px;
     line-height: 1.6;
     background: transparent;
-    border: 1px solid var(--g2);
+    border: 0;
     color: var(--g2);
-    border-radius: 999px;
-    vertical-align: middle
+    border-radius: 6px;
+    vertical-align: middle;
+    min-height: 0
 }
 
 .rtb:hover {
-    background: var(--g);
-    color: #fff
+    background: transparent;
+    color: var(--txt)
 }
 
 .xp .rtb {
@@ -1325,7 +1370,19 @@ body.editing .fab-add {
 }
 
 #rt .modal {
-    max-width: 460px
+    max-width: 760px
+}
+
+#rt .ctr img {
+    max-height: min(540px, 60vh)
+}
+
+#rt ol {
+    font-size: 17px
+}
+
+#rt #rt_t {
+    font-size: 24px !important
 }
 
 #rt .rimg {
@@ -1430,7 +1487,7 @@ body.editing .fab-add {
     border-radius: 8px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    background: #0c110e
+    background: var(--s1)
 }
 
 .ctr::-webkit-scrollbar {
@@ -1621,7 +1678,7 @@ body.editing .fab-add {
 }
 
 .mrow.my .myr {
-    color: #ffe08a
+    color: var(--star2)
 }
 
 .mcl .chip {
@@ -1656,17 +1713,9 @@ body.editing .fab-add {
         align-items: center
     }
 
-    .tab {
-        padding-right: 44px
-    }
-
     .tstar {
-        width: 40px;
-        height: 40px;
-        line-height: 40px;
-        top: 2px;
-        right: 2px;
-        font-size: 17px
+        width: 34px;
+        height: 34px
     }
 
     input,
@@ -1731,7 +1780,7 @@ button.sm {
 .pc {
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: #0c110e;
+    background: var(--s1);
     cursor: pointer;
     overflow: hidden
 }
@@ -1856,7 +1905,7 @@ button.sm {
 
 #pl_ct {
     margin-right: auto;
-    color: #e6dba8
+    color: var(--ntx)
 }
 
 @media(pointer:coarse) {
@@ -1864,5 +1913,488 @@ button.sm {
         width: 32px;
         height: 32px;
         font-size: 14px
+    }
+}
+
+/* ===== v3 additions ===== */
+.hr .search,
+.search {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    min-width: 0
+}
+
+.thm {
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--silver);
+    border-radius: 10px
+}
+
+.thm:hover {
+    background: var(--s3);
+    border-color: var(--g2);
+    color: var(--txt)
+}
+
+.thm svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+@media(pointer:coarse) {
+    .thm {
+        width: 44px;
+        height: 44px
+    }
+}
+
+.tstar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    color: var(--star);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background .15s
+}
+
+.tstar:hover {
+    background: rgba(245, 197, 66, .2)
+}
+
+.tstar * {
+    pointer-events: none
+}
+
+.tstar svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linejoin: round;
+    stroke-linecap: round
+}
+
+.tstar.fav svg {
+    fill: currentColor
+}
+
+.tstar.spop svg {
+    animation: spop .45s ease
+}
+
+@keyframes spop {
+    0% {
+        transform: scale(.5) rotate(-25deg)
+    }
+
+    55% {
+        transform: scale(1.35) rotate(10deg)
+    }
+
+    100% {
+        transform: none
+    }
+}
+
+.ddb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-height: 38px;
+    border-radius: 12px;
+    background: var(--s2);
+    border: 1px solid var(--line);
+    color: var(--txt);
+    cursor: pointer
+}
+
+.ddb:hover {
+    border-color: var(--g2)
+}
+
+.ddb svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s
+}
+
+.ddb.up svg {
+    transform: rotate(180deg)
+}
+
+.ypick {
+    position: relative
+}
+
+.ybtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--silver);
+    cursor: pointer;
+    font-size: 15px;
+    user-select: none
+}
+
+.ybtn.ns {
+    padding-left: 14px
+}
+
+.ybtn:hover {
+    border-color: var(--g2)
+}
+
+.ybtn.on {
+    background: var(--g);
+    border-color: var(--g2);
+    color: #fff
+}
+
+.ybtn.on .tstar {
+    color: var(--star2)
+}
+
+.ycv {
+    display: inline-flex;
+    margin-left: 2px
+}
+
+.ycv svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s
+}
+
+.ycv.up svg {
+    transform: rotate(180deg)
+}
+
+.ymenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    z-index: 30;
+    min-width: 210px;
+    background: var(--s2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35)
+}
+
+.yi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--txt);
+    font-size: 15px;
+    min-height: 36px
+}
+
+.yi:hover {
+    background: var(--s4)
+}
+
+.yi.on {
+    background: var(--s5)
+}
+
+.ysp {
+    width: 28px;
+    flex: none
+}
+
+.pill .pcv,
+.tab .pcv {
+    display: inline-flex;
+    margin-left: 2px
+}
+
+.pill .pcv svg,
+.tab .pcv svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s
+}
+
+.pill .pcv.open svg,
+.tab .pcv.open svg {
+    transform: rotate(90deg)
+}
+
+.rtb svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.rtb span {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent)
+}
+
+@media(pointer:coarse) {
+    .rtb {
+        min-height: 40px
+    }
+}
+
+@media(max-width:700px), (pointer:coarse) {
+
+    .ybtn,
+    .yi {
+        min-height: 44px
+    }
+}
+
+main {
+    max-width: 1320px
+}
+
+table th {
+    text-align: center
+}
+
+.ov7 {
+    min-width: 1040px
+}
+
+.ov7 .chip {
+    padding: 8px 10px
+}
+
+.ov7 .cs,
+.mcl .cs {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--txt)
+}
+
+.ov7 .ct,
+.mcl .ct {
+    font-size: 14px;
+    color: var(--silver)
+}
+
+.ov7 .cm,
+.mcl .cm {
+    font-size: 14px;
+    font-weight: 500
+}
+
+.chip.past {
+    opacity: .8
+}
+
+.chip.past .cs {
+    color: var(--silver)
+}
+
+.lbc .ghost {
+    color: #cfd8d2;
+    border-color: #53635a;
+    background: rgba(9, 12, 10, .6)
+}
+
+html[data-theme=light] {
+    color-scheme: light;
+    --bg: #f3f6f4;
+    --panel: #ffffff;
+    --line: #cdd8d1;
+    --g2: #1c7a40;
+    --silver: #3f5046;
+    --txt: #15211a;
+    --mut: #5d6e64;
+    --s0: #ebefec;
+    --s1: #f7faf8;
+    --s2: #e6efe9;
+    --s3: #e3efe7;
+    --s4: #d3ead9;
+    --s5: #bfe0c9;
+    --s6: #dcefe2;
+    --s7: #eef6f1;
+    --s8: #e1f1e6;
+    --edt: #14452a;
+    --ttl: #2a3a31;
+    --star: #d99a00;
+    --star2: #f0b400;
+    --nbg: #fbf6e2;
+    --nbd: #d8c982;
+    --ntx: #5a4d10;
+    --hl: #14803f
+}
+
+/* ===== ยกเลิกคลาส ===== */
+.card.cx,
+.card.cx.past {
+    background: var(--s0);
+    border-left-color: #555;
+    filter: none;
+    opacity: 1
+}
+
+.card.cx .cl,
+.card.cx .cr {
+    filter: grayscale(1);
+    opacity: .5
+}
+
+.card.cx .cxs,
+.chip.cx .cs,
+.chip.cx .cm {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px
+}
+
+.cstamp {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(34%, 430px);
+    transform: translate(-50%, -50%) rotate(-3deg);
+    opacity: .93;
+    pointer-events: none;
+    z-index: 2
+}
+
+.chip.cx,
+.chip.cx.past {
+    background: var(--s0);
+    border-left-color: #555 !important;
+    filter: none;
+    opacity: 1
+}
+
+.chip.cx .cs,
+.chip.cx .ct,
+.chip.cx .cm {
+    color: var(--mut);
+    filter: grayscale(1);
+    opacity: .6
+}
+
+.chip.cx .cxl {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 0 8px;
+    border: 1px solid #8a3a3a;
+    border-radius: 999px;
+    background: #3a1717;
+    color: #ffb4b4;
+    font-size: 12px;
+    line-height: 1.7
+}
+
+.modal label.cxrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--txt);
+    font-size: 15px;
+    cursor: pointer
+}
+
+.modal input.tgl {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 44px;
+    min-height: 0;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #33403a;
+    position: relative;
+    cursor: pointer;
+    transition: background .15s
+}
+
+.modal input.tgl::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .15s
+}
+
+.modal input.tgl:checked {
+    background: #8a2a2a
+}
+
+.modal input.tgl:checked::after {
+    transform: translateX(20px)
+}
+
+@media(max-width:700px) {
+    .cstamp {
+        position: static;
+        display: block;
+        width: 72%;
+        margin: 0 auto 4px;
+        transform: rotate(-3deg)
     }
 }
