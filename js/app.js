@@ -1,8 +1,9 @@
 const DAYS = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์'], KEY = 'slyth-sched-v2';
+const IC = { chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>', right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>', star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.6l6.4-.9z"/></svg>' };
 const W0 = new Date(2026, 10, 16), dnum = d => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - W0) / 864e5), MN = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 let wk = Math.min(15, Math.max(1, Math.floor(dnum(new Date()) / 7) + 1));
 const rng = () => { const a = new Date(2026, 10, 16 + (wk - 1) * 7), b = new Date(2026, 10, 22 + (wk - 1) * 7); return `${a.getDate()} ${MN[a.getMonth()]} – ${b.getDate()} ${MN[b.getMonth()]} ${b.getFullYear() + 543}` };
-const wbar = () => `<div class="wbar"><button class="ghost" data-w="-1">‹</button><div class="wpick"><h1 style="margin:0" data-wm="1">สัปดาห์ที่ ${wk} <span class="chev">${wOpen ? '⌄' : '⌃'}</span></h1><div class="sub" style="margin:0" data-wm="1">${rng()}</div>${wOpen ? `<div class="wmenu">${Array.from({ length: 15 }, (_, i) => `<button data-wk="${i + 1}"${i + 1 == wk ? ' class="on"' : ''}>สัปดาห์ที่ ${i + 1}</button>`).join('')}</div>` : ''}</div><button class="ghost" data-w="1">›</button></div>`;
+const wbar = () => `<div class="wbar"><button class="ghost" data-w="-1">‹</button><div class="wpick"><h1 style="margin:0" data-wm="1">สัปดาห์ที่ ${wk} <span class="chev${wOpen ? ' up' : ''}">${IC.chev}</span></h1><div class="sub" style="margin:0" data-wm="1">${rng()}</div>${wOpen ? `<div class="wmenu">${Array.from({ length: 15 }, (_, i) => `<button data-wk="${i + 1}"${i + 1 == wk ? ' class="on"' : ''}>สัปดาห์ที่ ${i + 1}</button>`).join('')}</div>` : ''}</div><button class="ghost" data-w="1">›</button></div>`;
 let D = null, year = 1, dayi = (new Date().getDay() + 6) % 7, page = 'home', editing = null;
 const seed = () => {
     const s = {}; for (let y = 1; y <= 7; y++)s[y] = []; let id = 1;
@@ -33,21 +34,21 @@ const sortT = (a, b) => past(a) - past(b) || a.day - b.day || a.time.localeCompa
 
 function home() {
     const t = dnum(new Date()) - (wk - 1) * 7, P = ['#2f9e55', '#4fb3a5', '#b8c2bc', '#c9b97a', '#7fa86a', '#6c8fb0'], col = s => P[(SUBJ.includes(s) ? SUBJ.indexOf(s) : [...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0)) % 6];
-    let h = `<div style="text-align:center;padding:28px 0 32px"><div style="font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bfc5c2">Slytherin 2015</div><div style="font-family:'Noto Serif Thai',Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1.3;color:#bfc5c2;margin-top:14px">ตารางเรียนบ้านสลิธีรินประจำปี 2015</div></div>${nxt()}${wbar()}${nbx()}<div class="bar"><div class="sub" style="margin:0">วิชาที่เรียนของแต่ละชั้นปี · แตะที่คลาสเพื่อดูตารางเรียนของวันนั้น<span class="ed-only"> · คลิกขวาเพื่อแก้ไข · กด + เพื่อเพิ่ม</span></div><div style="display:flex;gap:8px"><button class="ghost" id="nbtn">เพิ่มปักหมุด</button><button id="exp_home">บันทึกตาราง</button></div></div>${pills()}<div class="wrap"><table class="ov7"><tr><th>ชั้นปี</th>${DAYS.map((d, i) => `<th class="${i == t ? 'today' : ''}">${d}</th>`).join('')}</tr>`;
-    for (let y = 1; y <= 7; y++) {
+    let h = `<div style="text-align:center;padding:28px 0 32px"><div style="font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ttl)">Slytherin 2015</div><div style="font-family:'Noto Serif Thai',Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,54px);font-weight:700;line-height:1.3;color:var(--ttl);margin-top:14px">ตารางเรียนบ้านสลิธีรินประจำปี 2015</div></div>${nxt()}${wbar()}${nbx()}<div class="bar"><div class="sub" style="margin:0">วิชาที่เรียนของแต่ละชั้นปี · แตะที่คลาสเพื่อดูตารางเรียนของวันนั้น<span class="ed-only"> · คลิกขวาเพื่อแก้ไข · กด + เพื่อเพิ่ม</span></div><div style="display:flex;gap:8px"><button class="ghost" id="nbtn">เพิ่มปักหมุด</button><button id="exp_home">บันทึกตาราง</button></div></div>${pills()}<div class="wrap"><table class="ov7"><tr><th>ชั้นปี</th>${DAYS.map((d, i) => `<th class="${i == t ? 'today' : ''}">${d}</th>`).join('')}</tr>`;
+    for (const y of YS()) {
         h += `<tr><td class="yr${y == MY ? ' my' : ''}">ปี ${y}</td>`;
         for (let d = 0; d < 7; d++) {
             const l = D[y].filter(x => x.day == d && x.wk == wk && (!flt || x.subject == flt)).sort(sortT);
-            h += `<td class="${d == t ? 'today' : ''}">${l.map(x => `<div class="chip${past(x) ? ' past' : ''}" data-id="${x.id}" data-y="${y}" style="border-left-color:${col(x.subject)}"><div class="cs">${esc(x.subject)}</div>${(x.topic || x.major) ? `<div class="ct">${esc(x.topic || x.major)}</div>` : ''}<div class="cm">${esc(x.time.split('-')[0].trim())}</div></div>`).join('')}<button class="addc" data-ac="${y}:${d}" title="เพิ่มคลาส">+</button></td>`
+            h += `<td class="${d == t ? 'today' : ''}">${l.map(x => `<div class="chip${past(x) ? ' past' : ''}${x.cancel ? ' cx' : ''}" data-id="${x.id}" data-y="${y}" style="border-left-color:${col(x.subject)}"><div class="cs">${esc(x.subject)}</div>${(x.topic || x.major) ? `<div class="ct">${esc(x.topic || x.major)}</div>` : ''}<div class="cm">${esc(x.time.split('-')[0].trim())}</div>${x.cancel ? '<div class="cxl">ยกเลิกคลาส</div>' : ''}</div>`).join('')}<button class="addc" data-ac="${y}:${d}" title="เพิ่มคลาส">+</button></td>`
         } h += '</tr>'
     }
 
     if (mdi < 0) mdi = t >= 0 && t <= 6 ? t : 0;
     const SD = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'];
     let m = `<div class="mday"><div class="mchips">${DAYS.map((d, i) => `<div class="mchip${i == mdi ? ' on' : ''}${i == t ? ' td' : ''}" data-md="${i}"><small>${SD[i]}</small><b>${new Date(2026, 10, 16 + (wk - 1) * 7 + i).getDate()}</b></div>`).join('')}</div><h2 class="mh">วัน${DAYS[mdi]}</h2>`;
-    for (let y = 1; y <= 7; y++) {
+    for (const y of YS()) {
         const l = D[y].filter(x => x.day == mdi && x.wk == wk && (!flt || x.subject == flt)).sort(sortT);
-        m += `<div class="mrow${y == MY ? ' my' : ''}"><div class="myr">ปี ${y}${y == MY ? ' ★' : ''}</div><div class="mcl">${l.length ? l.map(x => `<div class="chip${past(x) ? ' past' : ''}" data-id="${x.id}" data-y="${y}" style="border-left-color:${col(x.subject)}"><div class="cs">${esc(x.subject)}</div>${(x.topic || x.major) ? `<div class="ct">${esc(x.topic || x.major)}</div>` : ''}<div class="cm">${esc(x.time.split('-')[0].trim())}</div></div>`).join('') : '<div class="empty">ไม่มีเรียน</div>'}</div><button class="ra" data-ac="${y}:${mdi}" aria-label="เพิ่มคลาส ปี ${y}">＋</button></div>`
+        m += `<div class="mrow${y == MY ? ' my' : ''}"><div class="myr">ปี ${y}${y == MY ? ' ★' : ''}</div><div class="mcl">${l.length ? l.map(x => `<div class="chip${past(x) ? ' past' : ''}${x.cancel ? ' cx' : ''}" data-id="${x.id}" data-y="${y}" style="border-left-color:${col(x.subject)}"><div class="cs">${esc(x.subject)}</div>${(x.topic || x.major) ? `<div class="ct">${esc(x.topic || x.major)}</div>` : ''}<div class="cm">${esc(x.time.split('-')[0].trim())}</div>${x.cancel ? '<div class="cxl">ยกเลิกคลาส</div>' : ''}</div>`).join('') : '<div class="empty">ไม่มีเรียน</div>'}</div><button class="ra" data-ac="${y}:${mdi}" aria-label="เพิ่มคลาส ปี ${y}">＋</button></div>`
     }
     $('#m').innerHTML = h + '</table></div>' + m + '</div>'
 }
@@ -65,7 +66,7 @@ function homeOld() {
 
 function sched() {
     let h = wbar() + `<div class="tabs">${DAYS.map((n, i) => `<div class="tab ${i == dayi ? 'on' : ''}" data-d="${i}">${n}</div>`).join('')}</div>
-<div class="tabs ytabs">${(yOpen ? [1, 2, 3, 4, 5, 6, 7] : [year]).map(y => `<div class="tab ${y == year ? 'on' : ''}${y != year ? ' pop' : ''}" ${y == year ? 'data-ym="1"' : `data-y="${y}" style="animation-delay:${(y - 1) * 45}ms"`}>ชั้นปี ${y}<span class="tstar" data-star="${y}" title="ตั้งเป็นปีของฉัน">${y == MY ? '★' : '☆'}</span></div>`).join('')}</div>
+<div class="tabs ytabs">${(yOpen ? [1, 2, 3, 4, 5, 6, 7] : [year]).map(y => `<div class="tab ${y == year ? 'on' : ''}${y != year ? ' pop' : ''}" ${y == year ? `data-ym="1" role="button" aria-label="เลือกชั้นปี" aria-expanded="${yOpen ? 'true' : 'false'}"` : `data-y="${y}" style="animation-delay:${(y - 1) * 45}ms"`}>${STARB(y)}ชั้นปี ${y}${y == year ? `<span class="pcv${yOpen ? ' open' : ''}">${IC.right}</span>` : ''}</div>`).join('')}</div>
 <div class="bar"><div class="sub" style="margin:0"><span class="ed-only">แตะ ✎ เพื่อแก้ไข · </span>แตะรูปเพื่อซูม · ปัดซ้าย-ขวาเพื่อเปลี่ยนวัน</div><div style="display:flex;gap:8px"><button id="exp">บันทึกตาราง</button></div></div>
 <div id="sched" style="padding:0"><h1 style="margin-bottom:12px">ชั้นปี ${year} · วัน${DAYS[dayi]}</h1>`;
     const l = D[year].filter(x => x.day == dayi && x.wk == wk).sort(sortT);
@@ -75,11 +76,11 @@ function sched() {
 }
 const tp = t => t == 'คลาสรอง' || t == 'วิชารอง' ? 'คลาสรอง' : 'คลาสหลัก';
 const fmtD = d => { const m = new Date(2026, 10, 16 + (wk - 1) * 7 + d); return `${m.getDate()}/${m.getMonth() + 1}/${m.getFullYear() + 543}` };
-const card = x => `<div class="card${past(x) ? ' past' : ''}" data-id="${x.id}"${past(x) ? '' : ` style="border-left-color:${scol(x.subject)}"`}><button class="rb" aria-label="แก้ไขรายการ">✎</button><div class="cl"><span class="badge">${esc(tp(x.type))}</span>
-<div class="ln"><b>วิชา :</b> ${esc(x.subject)}${x.major ? ` (เอก : ${esc(x.major)})` : ''}</div>${x.topic ? `<div class="ln"><b>หัวข้อ :</b> ${esc(x.topic)}</div>` : ''}
-<div class="ln"><b>เวลา :</b> ${esc(x.time) || '-'}</div><div class="ln"><b>วันที่ :</b> ${fmtD(x.day)}</div>
+const card = x => `<div class="card${past(x) ? ' past' : ''}${x.cancel ? ' cx' : ''}" data-id="${x.id}"${past(x) || x.cancel ? '' : ` style="border-left-color:${scol(x.subject)}"`}>${x.cancel ? '<img class="cstamp" src="assets/cancel-stamp.png" alt="ยกเลิกคลาส">' : ''}<button class="rb" aria-label="แก้ไขรายการ">✎</button><div class="cl"><span class="badge">${esc(tp(x.type))}</span>
+<div class="ln"><b>วิชา :</b> <span class="cxs">${esc(x.subject)}${x.major ? ` (เอก : ${esc(x.major)})` : ''}</span></div>${x.topic ? `<div class="ln"><b>หัวข้อ :</b> ${esc(x.topic)}</div>` : ''}
+<div class="ln"><b>เวลา :</b> <span class="cxs">${esc(x.time) || '-'}</span></div><div class="ln"><b>วันที่ :</b> ${fmtD(x.day)}</div>
 <div class="ln"><b>หมายเหตุ :</b> ${esc(x.note) || '-'}</div></div>
-<div class="cr"><div class="ln"><b>สอนโดย :</b> ${esc(x.teacher) || '-'}</div><div class="ln"><b>สถานที่ :</b> ${esc(x.loc) || '-'}${x.loc ? `<button class="rtb" data-rt="${esc(x.loc)}">🧭 เส้นทาง</button>` : ''}</div>
+<div class="cr"><div class="ln"><b>สอนโดย :</b> ${esc(x.teacher) || '-'}</div><div class="ln"><b>สถานที่ :</b> ${esc(x.loc) || '-'}${x.loc ? `<button class="rtb" data-rt="${esc(x.loc)}">${IC.pin}<span>ดูเส้นทาง</span></button>` : ''}</div>
 ${x.imgs.length ? `<div class="thumbs">${x.imgs.map((s, i) => `<img src="${s}" alt="รูปสถานที่ ${i + 1}" onerror="imgErr(this)" data-zoom="${x.id}:${i}">`).join('')}</div>` : ''}</div></div>`;
 const cardV2Old = x => `<div class="card" data-id="${x.id}"><div class="ch"><span class="badge">${esc(x.type || 'วิชาหลัก')}</span><span class="tc">สอนโดย : ${esc(x.teacher) || '-'}</span></div>
 <div class="ln"><b>วิชา :</b> ${esc(x.subject)}</div>${x.topic ? `<div class="ln"><b>หัวข้อ :</b> ${esc(x.topic)}</div>` : ''}
@@ -90,8 +91,14 @@ const cardOld = x => `<div class="card" data-id="${x.id}"><div class="tm">${esc(
 <div class="meta">สอนโดย ${esc(x.teacher) || '-'} · สถานที่ ${esc(x.loc) || '-'}</div>${x.note ? `<div class="note">หมายเหตุ: ${esc(x.note)}</div>` : ''}
 ${x.imgs.length ? `<div class="thumbs">${x.imgs.map((s, i) => `<img src="${s}" alt="รูปสถานที่ ${i + 1}" onerror="imgErr(this)" data-zoom="${x.id}:${i}">`).join('')}</div>` : ''}</div></div>`;
 
+const nz = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/\./g, ':');
+const hayOf = (y, x) => { const d = new Date(2026, 10, 16 + ((x.wk || 3) - 1) * 7 + x.day); return nz([x.subject, x.major, x.topic, x.teacher, x.loc, x.note, x.time, tp(x.type), DAYS[x.day], 'วัน' + DAYS[x.day], 'ปี' + y, 'ชั้นปี' + y, 'ปีที่' + y, 'year' + y, 'สัปดาห์ที่' + x.wk, 'สัปดาห์' + x.wk, 'wk' + x.wk, 'week' + x.wk, d.getDate() + '/' + (d.getMonth() + 1) + '/' + (d.getFullYear() + 543), d.getDate() + MN[d.getMonth()]].join('|')) };
 function search(t) {
-    t = t.toLowerCase(); let r = []; for (let y = 1; y <= 7; y++)D[y].forEach(x => { if ([x.subject, x.major, x.topic, x.teacher, x.loc, x.note].join(' ').toLowerCase().includes(t)) r.push([y, x]) });
+    const raw = t; t = t.toLowerCase(); const all = []; for (let y = 1; y <= 7; y++)D[y].forEach(x => all.push([y, x, hayOf(y, x)]));
+    const whole = nz(raw), toks = raw.split(/\s+/).filter(Boolean).map(nz);
+    let r = all.filter(a => a[2].includes(whole));
+    if (!r.length && toks.length > 1) r = all.filter(a => toks.every(k => a[2].includes(k)));
+    r = r.map(a => [a[0], a[1]]);
     $('#m').innerHTML = `<h1>ผลการค้นหา “${esc(t)}”</h1><div class="sub">พบ ${r.length} รายการ</div>` + r.map(([y, x]) => `<div class="res" data-go="${y}" data-gw="${x.wk}"><b>สัปดาห์ที่ ${x.wk} · ปี ${y} · ${DAYS[x.day]} ${esc(x.time)}</b><div>${esc(x.subject)} ${esc(x.topic || x.major)} — ${esc(x.teacher)} (${esc(x.loc)})</div></div>`).join('')
 }
 
@@ -123,7 +130,7 @@ function openEd(item, day) {
     $('#f_day').value = item ? item.day : day;
     ['time', 'subject', 'topic', 'teacher', 'loc', 'note'].forEach(k => $('#f_' + k).value = item ? item[k] : ''); $('#f_major').value = item ? item.major || '' : ''; tm();['subject', 'teacher'].forEach(k => { $('#f_' + k + '_new').value = ''; tnew(k) });
     $('#f_years').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(y => `<label class="yc"><input type="checkbox" value="${y}" ${y == year ? 'checked' : ''}>ปี ${y}</label>`).join('');
-    $('#f_type').value = tp(item && item.type);['type', 'topic', 'teacher', 'loc', 'note'].forEach(k => { const e = $('#f_' + k); e.style.display = ''; e.previousElementSibling.style.display = '' }); $('#pv').style.display = '';
+    $('#f_cancel').checked = !!(item && item.cancel); $('#cxrow').style.display = item ? '' : 'none'; $('#f_type').value = tp(item && item.type);['type', 'topic', 'teacher', 'loc', 'note'].forEach(k => { const e = $('#f_' + k); e.style.display = ''; e.previousElementSibling.style.display = '' }); $('#pv').style.display = '';
     $('#f_rep').innerHTML = `<option value="one">เฉพาะสัปดาห์ที่ ${wk}</option><option value="all">ทุกสัปดาห์ ตั้งแต่สัปดาห์ที่ ${wk} ถึง 15</option>`; $('#f_rep').style.display = item ? 'none' : ''; $('#f_rep').previousElementSibling.style.display = item ? 'none' : '';
     $('#b_del').style.display = item ? '' : 'none'; $('#b_del').textContent = 'ลบ'; delete $('#b_del').dataset.c; pv();
     if (item && page == 'home') { ['type', 'topic', 'teacher', 'loc', 'note', 'major'].forEach(k => { const e = $('#f_' + k); e.style.display = 'none'; e.previousElementSibling.style.display = 'none' }); $('#pv').style.display = 'none' }
@@ -176,7 +183,7 @@ $('#b_save').onclick = () => {
     const o = { day: +$('#f_day').value, type: $('#f_type').value, imgs: tmp };['time', 'subject', 'topic', 'teacher', 'loc', 'note'].forEach(k => o[k] = $('#f_' + k).value.trim());
     if (o.subject == '__new') { o.subject = $('#f_subject_new').value.trim(); if (o.subject && !OPTS.subject.includes(o.subject)) { OPTS.subject.push(o.subject); saveOpts() } } if (o.teacher == '__new') { o.teacher = $('#f_teacher_new').value.trim(); if (o.teacher && !OPTS.teacher.includes(o.teacher)) { OPTS.teacher.push(o.teacher); saveOpts() } }
     if (!o.subject) { toast('กรุณาใส่ชื่อวิชา'); return }
-    o.major = isAs(o.subject) ? $('#f_major').value : '';
+    o.major = isAs(o.subject) ? $('#f_major').value : ''; o.cancel = editing ? $('#f_cancel').checked : false;
     const ys = [...document.querySelectorAll('#f_years input:checked')].map(i => +i.value);
     if (!ys.length) { toast('กรุณาเลือกชั้นปีอย่างน้อย 1 ชั้นปี'); return }
     const ws = editing ? [editing.wk] : ($('#f_rep').value == 'all' ? Array.from({ length: 16 - wk }, (_, i) => wk + i) : [wk]);
@@ -207,7 +214,10 @@ $('#m').onclick = async e => {
     if (wOpen && !t.closest('.wpick')) { wOpen = 0; render() }
     if (t.closest('[data-wm]')) { wOpen = wOpen ? 0 : 1; return render() }
     if (t.dataset.wk) { wk = +t.dataset.wk; wOpen = 0; return render() }
-    if (t.dataset.star) { const y = +t.dataset.star; MY = MY == y ? 0 : y; try { localStorage.setItem('slyth-my', MY) } catch (er) { } return render() }
+    const stz = t.closest('[data-star]'); if (stz) { const y = +stz.dataset.star; MY = MY == y ? 0 : y; try { localStorage.setItem('slyth-my', MY) } catch (er) { } render(); if (MY == y) document.querySelectorAll('#m [data-star="' + y + '"]').forEach(s => s.classList.add('spop')); return }
+    if (hyOpen && !t.closest('.ypick')) { hyOpen = 0; render() }
+    const hyi = t.closest('[data-hy]'); if (hyi) { hy = +hyi.dataset.hy; hyOpen = 0; return render() }
+    if (t.closest('[data-hym]')) { hyOpen = hyOpen ? 0 : 1; return render() }
     if (t.dataset.nd) { noticeDel = 1; return render() }
     if (t.dataset.ndn) { noticeDel = 0; return render() }
     if (t.dataset.ndy) { NT = ''; noticeDel = 0; try { localStorage.setItem('slyth-notice', '') } catch (er) { } return render() }
@@ -220,25 +230,28 @@ $('#m').onclick = async e => {
     if (t.dataset.w) { wk = Math.min(15, Math.max(1, wk + +t.dataset.w)); return render() }
     if (t.dataset.cp) { const src = wk - 1; if (t.dataset.arm) { delete t.dataset.arm; let n = 0; for (let y = 1; y <= 7; y++)D[y].filter(x => x.wk == src).forEach(x => D[y].push({ ...x, id: Date.now() + (n++), wk, imgs: [...x.imgs] })); save(); render() } else { t.dataset.arm = 1; const o = t.textContent; t.textContent = 'กดอีกครั้งเพื่อยืนยัน'; setTimeout(() => { delete t.dataset.arm; t.textContent = o }, 3000) } return }
     if (yOpen && !t.closest('.ytabs')) { yOpen = 0; render() }
-    if (t.closest('[data-ym]') && !t.dataset.star) { yOpen = yOpen ? 0 : 1; return render() }
+    if (t.closest('[data-ym]') && !t.closest('[data-star]')) { yOpen = yOpen ? 0 : 1; return render() }
     if (t.dataset.y) { year = +t.dataset.y; yOpen = 0; return render() }
     if (t.dataset.d != null) { dayi = +t.dataset.d; return render() }
     if (t.dataset.add != null) return EDIT ? openEd(null, +t.dataset.add) : 0;
     const rs = t.closest('.res'); if (rs) { year = +rs.dataset.go; wk = +rs.dataset.gw; page = 'schedule'; $('#q').value = ''; return render() }
     const rtb = t.closest('[data-rt]'); if (rtb) { openRT(rtb.dataset.rt); return }
     if (t.dataset.zoom) { const [id, i] = t.dataset.zoom.split(':'), x = D[year].find(v => v.id == id); sc = 1; px = py = 0; tf(); $('#lbi').src = x.imgs[i]; $('#lb').classList.add('on'); return }
-    if (t.id == 'exp_home') { t.textContent = 'กำลังสร้างรูป…'; try { const w = document.createElement('div'); w.className = 'xp'; w.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;padding:16px;background:#090c0a'; w.innerHTML = `<h1 style="margin-bottom:4px">ตารางเรียนรวมทุกชั้นปี · สัปดาห์ที่ ${wk}</h1><div class="sub">${rng()}</div>` + document.querySelector('.wrap').innerHTML; w.querySelectorAll('.addc,.star').forEach(e => e.remove()); document.body.appendChild(w); const c = await html2canvas(w, { backgroundColor: '#090c0a', scale: 2 }); w.remove(); showImg(c.toDataURL('image/png')) } catch (err) { toast('ส่งออกไม่สำเร็จ') } t.textContent = 'บันทึกตาราง'; return }
-    if (t.id == 'exp') { t.textContent = 'กำลังสร้างรูป…'; try { const w = document.createElement('div'); w.className = 'xp'; w.style.cssText = 'position:fixed;left:-9999px;top:0;width:900px;padding:16px;background:#090c0a'; w.innerHTML = `<h1 style="margin-bottom:12px">ตารางเรียน ชั้นปี ${year} · สัปดาห์ที่ ${wk} (${rng()})</h1>` + DAYS.map((dn, d) => { const l = D[year].filter(x => x.day == d && x.wk == wk).sort(sortT); return `<div class="day"><div class="dn">${dn}</div><div class="items">${l.length ? l.map(card).join('') : '<div class="empty">ไม่มีเรียน</div>'}</div></div>` }).join(''); document.body.appendChild(w); const c = await html2canvas(w, { backgroundColor: '#090c0a', scale: 2 }); w.remove(); showImg(c.toDataURL('image/png')) } catch (err) { toast('ส่งออกไม่สำเร็จ') } t.textContent = 'บันทึกตาราง'; return }
+    if (t.id == 'exp_home') { t.textContent = 'กำลังสร้างรูป…'; try { const w = document.createElement('div'); w.className = 'xp'; w.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;padding:16px;background:var(--bg)'; w.innerHTML = `<h1 style="margin-bottom:4px">ตารางเรียนรวมทุกชั้นปี · สัปดาห์ที่ ${wk}</h1><div class="sub">${rng()}</div>` + document.querySelector('.wrap').innerHTML; w.querySelectorAll('.addc,.star').forEach(e => e.remove()); document.body.appendChild(w); const c = await html2canvas(w, { backgroundColor: getComputedStyle(document.body).backgroundColor, scale: 2 }); w.remove(); showImg(c.toDataURL('image/png')) } catch (err) { toast('ส่งออกไม่สำเร็จ') } t.textContent = 'บันทึกตาราง'; return }
+    if (t.id == 'exp') { t.textContent = 'กำลังสร้างรูป…'; try { const w = document.createElement('div'); w.className = 'xp'; w.style.cssText = 'position:fixed;left:-9999px;top:0;width:900px;padding:16px;background:var(--bg)'; w.innerHTML = `<h1 style="margin-bottom:12px">ตารางเรียน ชั้นปี ${year} · สัปดาห์ที่ ${wk} (${rng()})</h1>` + DAYS.map((dn, d) => { const l = D[year].filter(x => x.day == d && x.wk == wk).sort(sortT); return `<div class="day"><div class="dn">${dn}</div><div class="items">${l.length ? l.map(card).join('') : '<div class="empty">ไม่มีเรียน</div>'}</div></div>` }).join(''); document.body.appendChild(w); const c = await html2canvas(w, { backgroundColor: getComputedStyle(document.body).backgroundColor, scale: 2 }); w.remove(); showImg(c.toDataURL('image/png')) } catch (err) { toast('ส่งออกไม่สำเร็จ') } t.textContent = 'บันทึกตาราง'; return }
     if (t.dataset.ac) { if (!EDIT) return; const [ay, ad] = t.dataset.ac.split(':'); year = +ay; return openEd(null, +ad) }
     const ch = t.closest('.chip'); if (ch && ch.dataset.id) { year = +ch.dataset.y; const it = D[year].find(v => v.id == ch.dataset.id); if (it) dayi = it.day; return go('schedule') }
     const c = t.closest('.card'); if (c && EDIT) openEd(D[year].find(v => v.id == c.dataset.id))
 };
 $('#m').onchange = e => { if (e.target.id == 'wsel') { wk = +e.target.value; render() } };
+let hy = 0, hyOpen = 0; const YS = () => hy ? [hy] : [1, 2, 3, 4, 5, 6, 7];
+const STARB = y => `<span class="tstar${y == MY ? ' fav' : ''}" data-star="${y}" role="button" title="ตั้งเป็นปีของฉัน" aria-label="ตั้งชั้นปี ${y} เป็นปีของฉัน">${IC.star}</span>`;
 let EDIT = 0, mdi = -1, flt = '', noticeEd = 0, noticeDel = 0, wOpen = 0, fOpen = 0, yOpen = 0, tabAnim = 1, homeAnim = 1, lastSig = '', NT = '', MY = 0; try { NT = localStorage.getItem('slyth-notice') || ''; MY = +localStorage.getItem('slyth-my') || 0 } catch (er) { }
 const scol = s => ['#2f9e55', '#4fb3a5', '#b8c2bc', '#c9b97a', '#7fa86a', '#6c8fb0'][(SUBJ.includes(s) ? SUBJ.indexOf(s) : [...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0)) % 6];
-const pills = () => { const used = [...new Set(Object.values(D).flat().filter(x => x.wk == wk).map(x => x.subject))]; const ss = SUBJ.filter(s => used.includes(s)).concat(used.filter(s => s && !SUBJ.includes(s))); const all = ['', ...ss]; if (flt && !all.includes(flt)) all.push(flt); return `<div class="pills">${(fOpen ? all : [flt]).map((s, i) => { const cur = s == flt; return `<span class="pill${cur ? ' on' : ' pop'}" ${cur ? 'data-fm="1"' : `data-fl="${esc(s)}"`} style="${s ? '--c:' + scol(s) + ';' : ''}${cur ? '' : 'animation-delay:' + i * 45 + 'ms'}">${s ? esc(s) : 'ทั้งหมด'}</span>` }).join('')}</div>` };
+const yp = () => `<div class="ypick"><div class="ybtn${hy ? ' on' : ' ns'}" data-hym="1" role="button" aria-haspopup="listbox" aria-expanded="${hyOpen ? 'true' : 'false'}">${hy ? STARB(hy) : ''}<span>${hy ? 'ชั้นปี ' + hy : 'ทุกชั้นปี'}</span><span class="ycv${hyOpen ? ' up' : ''}">${IC.chev}</span></div>${hyOpen ? `<div class="ymenu" role="listbox"><div class="yi${hy ? '' : ' on'}" data-hy="0"><span class="ysp"></span><span class="yl">ทุกชั้นปี</span></div>${[1, 2, 3, 4, 5, 6, 7].map(y => `<div class="yi${y == hy ? ' on' : ''}" data-hy="${y}">${STARB(y)}<span class="yl">ชั้นปี ${y}</span></div>`).join('')}</div>` : ''}</div>`;
+const pills = () => { const used = [...new Set(Object.values(D).flat().filter(x => x.wk == wk).map(x => x.subject))]; const ss = SUBJ.filter(s => used.includes(s)).concat(used.filter(s => s && !SUBJ.includes(s))); const all = ['', ...ss]; if (flt && !all.includes(flt)) all.push(flt); return `<div class="pills">${yp()}${(fOpen ? all : [flt]).map((s, i) => { const cur = s == flt; return `<span class="pill${cur ? ' on' : ' pop'}" ${cur ? 'data-fm="1"' : `data-fl="${esc(s)}"`} style="${s ? '--c:' + scol(s) + ';' : ''}${cur ? '' : 'animation-delay:' + i * 45 + 'ms'}">${s ? esc(s) : 'วิชาทั้งหมด'}${cur ? `<span class="pcv${fOpen ? ' open' : ''}">${IC.right}</span>` : ''}</span>` }).join('')}</div>` };
 const nb = () => noticeEd ? `<div class="nt"><textarea id="ntx" rows="3">${esc(NT)}</textarea><div class="row"><button class="ghost" data-nc="1">ยกเลิก</button><button data-ns="1">บันทึก</button></div></div>` : NT ? `<div class="nt"><div class="tx">📌 ${esc(NT)}</div><div class="nbtn">${noticeDel ? '<button class="ghost del" data-ndy="1">ยืนยันลบ</button><button class="ghost" data-ndn="1">ยกเลิก</button>' : '<button class="ghost" data-ne="1">แก้ไขประกาศ</button><button class="ghost del" data-nd="1">ลบประกาศ</button>'}</div></div>` : `<button class="ghost" data-ne="1" style="margin-bottom:14px">+ เพิ่มประกาศ</button>`;
-const nxb = () => { if (!MY) return '☆ กดดาวที่ชั้นปีของคุณในหน้าตารางเรียน เพื่อดูคลาสถัดไปของปีนั้น'; const n = new Date(), now = dnum(n) * 1440 + n.getHours() * 60 + n.getMinutes(); let b = null; D[MY].forEach(x => { const m = String(x.time).match(/(\d{1,2})[:.](\d{2})/); if (!m) return; const h = +m[1], st = (((x.wk || 3) - 1) * 7 + x.day) * 1440 + (h < 5 ? h + 24 : h) * 60 + +m[2]; if (st > now && (!b || st < b.st)) b = { x, st } }); if (!b) return `⏰ ปี ${MY}: ไม่มีคลาสถัดไป`; const d = b.st - now, dd = Math.floor(d / 1440), hh = Math.floor(d % 1440 / 60); return `⏰ คลาสถัดไป (ปี ${MY}) : <b>${esc(b.x.subject)}${b.x.major ? ` (เอก : ${esc(b.x.major)})` : ''}</b> · ${DAYS[b.x.day]} ${esc(b.x.time)} · อีก ${dd ? dd + ' วัน ' : ''}${hh} ชม. ${d % 60} นาที` };
+const nxb = () => { if (!MY) return '☆ กดดาวที่ชั้นปีของคุณในหน้าตารางเรียน เพื่อดูคลาสถัดไปของปีนั้น'; const n = new Date(), now = dnum(n) * 1440 + n.getHours() * 60 + n.getMinutes(); let b = null; D[MY].forEach(x => { if (x.cancel) return; const m = String(x.time).match(/(\d{1,2})[:.](\d{2})/); if (!m) return; const h = +m[1], st = (((x.wk || 3) - 1) * 7 + x.day) * 1440 + (h < 5 ? h + 24 : h) * 60 + +m[2]; if (st > now && (!b || st < b.st)) b = { x, st } }); if (!b) return `⏰ ปี ${MY}: ไม่มีคลาสถัดไป`; const d = b.st - now, dd = Math.floor(d / 1440), hh = Math.floor(d % 1440 / 60); return `⏰ คลาสถัดไป (ปี ${MY}) : <b>${esc(b.x.subject)}${b.x.major ? ` (เอก : ${esc(b.x.major)})` : ''}</b> · ${DAYS[b.x.day]} ${esc(b.x.time)} · อีก ${dd ? dd + ' วัน ' : ''}${hh} ชม. ${d % 60} นาที` };
 const nxm = () => `<span>${nxb()}</span><span>${nxb()}</span>`; const nxt = () => `<div class="nx" id="nx"><div class="mq">${nxm()}</div></div>`;
 const nbx = () => NT ? `<div class="nt" style="border:0;background:none;padding:0;margin:0 0 12px"><div class="tx" style="margin:0">📌 ${esc(NT)}</div></div>` : '';
 function openNM() { $('#nm_t').textContent = NT ? 'แก้ไขปักหมุด' : 'เพิ่มปักหมุด'; $('#nm_x').value = NT; const b = $('#nm_del'); b.style.display = NT ? '' : 'none'; b.textContent = 'ลบ'; delete b.dataset.c; $('#nm').classList.add('on'); setTimeout(() => $('#nm_x').focus(), 50) }
@@ -285,3 +298,9 @@ $('#fed').onclick = () => setEdit(!EDIT); $('#edone').onclick = () => setEdit(0)
 $('#fadd').onclick = () => openEd(null, page == 'schedule' ? dayi : Math.max(0, mdi));
 let tx = 0, ty = 0; $('#m').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY }, { passive: true });
 $('#m').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) < 70 || Math.abs(dy) > 45 || e.target.closest('.wrap,.thumbs,.wmenu')) return; const d = dx < 0 ? 1 : -1; if (page == 'home' && innerWidth <= 700) { mdi = Math.min(6, Math.max(0, mdi + d)); render() } else if (page == 'schedule') { dayi = Math.min(6, Math.max(0, dayi + d)); render() } }, { passive: true });
+
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>', MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></svg>';
+let TH = document.documentElement.dataset.theme == 'light' ? 'light' : 'dark';
+const applyTheme = t => { document.documentElement.dataset.theme = t; const b = $('#thm'); b.innerHTML = t == 'light' ? MOON : SUN; b.title = t == 'light' ? 'สลับเป็นโหมดมืด' : 'สลับเป็นโหมดสว่าง'; b.setAttribute('aria-label', b.title) };
+applyTheme(TH);
+$('#thm').onclick = () => { TH = TH == 'light' ? 'dark' : 'light'; applyTheme(TH); try { localStorage.setItem('slyth-theme', TH) } catch (e) { } };
